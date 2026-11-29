@@ -63,7 +63,7 @@ async function publishedDogs(group: Group): Promise<Dog[]> {
     from dogs d
     where d.is_published and ${where}
     -- available first, then reserved, no status, homed; newest (highest sort_order) on top
-    order by array_position(array['available','reserved','none','homed'], coalesce(d.status, 'none')), d.sort_order desc, d.created_at desc
+    order by array_position(array['available','reserved','none','homed'], coalesce(d.status, 'none')), d.sort_order desc, d.created_at desc, d.id desc
   `;
   return rows.map(toDog);
 }
@@ -113,7 +113,7 @@ export async function getDogSlugs(): Promise<{ slug: string; updatedAt: Date }[]
     select d.slug, d.updated_at from dogs d
     where d.is_published and d.slug is not null
     order by array_position(array['parent','newborn'], d.category),
-             array_position(array['available','reserved','none','homed'], coalesce(d.status, 'none')), d.sort_order desc, d.created_at desc
+             array_position(array['available','reserved','none','homed'], coalesce(d.status, 'none')), d.sort_order desc, d.created_at desc, d.id desc
   `;
   return rows.map((r) => ({ slug: r.slug, updatedAt: r.updated_at }));
 }

@@ -177,29 +177,32 @@ export async function setStatusAction(id: string, status: DogStatus) {
 export async function moveDogAction(id: string, direction: "up" | "down") {
   await requireAdmin();
   if (!isUuid(id) || (direction !== "up" && direction !== "down")) return;
-  await sql.begin(async (tx) => {
-    const [dog] = await tx<{ category: string; status: string | null; sort_order: number }[]>`
-      select category, status, sort_order from dogs where id = ${id} for update
-    `;
-    if (!dog) return;
-    // Lists show the highest sort_order first, so "up" means the next higher number.
-    const [other] = await tx<{ id: string; sort_order: number }[]>`
-      select id, sort_order from dogs
-      where category = ${dog.category}
-        and status is not distinct from ${dog.status}
-        and id <> ${id}
-        and ${direction === "up" ? tx`sort_order >= ${dog.sort_order}` : tx`sort_order <= ${dog.sort_order}`}
-      order by ${direction === "up" ? tx`sort_order asc` : tx`sort_order desc`}, created_at
+  const up = direction === "up";
+  // One statement (one round trip to the database): find the neighbour above or
+  // below in the same group and swap the two sort_order values. Lists show the
+  // highest sort_order first, so "up" means the next higher number.
+  await sql`
+    with me as (
+      select id, category, status, sort_order from dogs where id = ${id}
+    ),
+    other as (
+      select d.id, d.sort_order from dogs d, me
+      where d.category = me.category
+        and d.status is not distinct from me.status
+        and d.id <> me.id
+        and ${up ? sql`d.sort_order >= me.sort_order` : sql`d.sort_order <= me.sort_order`}
+      order by ${up ? sql`d.sort_order asc` : sql`d.sort_order desc`}, d.created_at
       limit 1
-      for update
-    `;
-    if (!other) return;
-    // Equal numbers would swap to no effect, so nudge past the neighbour instead.
-    const target =
-      other.sort_order === dog.sort_order ? dog.sort_order + (direction === "up" ? 1 : -1) : other.sort_order;
-    await tx`update dogs set sort_order = ${dog.sort_order} where id = ${other.id}`;
-    await tx`update dogs set sort_order = ${target} where id = ${id}`;
-  });
+    )
+    update dogs set sort_order = case
+      when dogs.id = other.id then me.sort_order
+      -- equal numbers would swap to no effect, so nudge past the neighbour instead
+      when other.sort_order = me.sort_order then me.sort_order + ${up ? 1 : -1}
+      else other.sort_order
+    end
+    from me, other
+    where dogs.id in (me.id, other.id)
+  `;
   refreshSite();
 }
 
