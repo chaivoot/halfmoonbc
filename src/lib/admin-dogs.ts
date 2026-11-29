@@ -95,7 +95,7 @@ export async function listDogs(filter: DogFilter | null): Promise<AdminDog[]> {
     ${where}
     -- Same order as the website: parents, then puppies by status (homed last), newest on top
     order by array_position(array['parent','newborn'], d.category),
-             array_position(array['available','reserved','none','homed'], coalesce(d.status, 'none')), d.sort_order desc, d.created_at desc
+             array_position(array['available','reserved','none','homed'], coalesce(d.status, 'none')), d.sort_order desc, d.created_at desc, d.id desc
   `;
   return rows.map(toAdminDog);
 }

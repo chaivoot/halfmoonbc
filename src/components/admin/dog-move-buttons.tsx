@@ -1,7 +1,5 @@
 "use client";
 
-import { useTransition } from "react";
-import { moveDogAction } from "@/app/admin/actions";
 
 const button =
   "inline-flex size-11 cursor-pointer items-center justify-center rounded-full text-black ring-1 ring-border hover:bg-bg disabled:cursor-default disabled:opacity-30";
@@ -14,16 +12,26 @@ function Arrow({ up }: { up?: boolean }) {
   );
 }
 
-// Move a dog one place up or down within its category and status group.
-export function DogMoveButtons({ id, name, canUp, canDown }: { id: string; name: string; canUp: boolean; canDown: boolean }) {
-  const [pending, startTransition] = useTransition();
-  const move = (direction: "up" | "down") => startTransition(() => moveDogAction(id, direction));
+// Up/down arrows for one dog in the admin list. Taps are not blocked while a
+// save is in flight, so several quick taps all count (see DogList).
+export function DogMoveButtons({
+  name,
+  canUp,
+  canDown,
+  onMove,
+}: {
+  name: string;
+  canUp: boolean;
+  canDown: boolean;
+  onMove: (direction: "up" | "down") => void;
+}) {
+  const move = onMove;
   return (
     <div className="flex shrink-0 flex-col gap-1.5">
-      <button type="button" className={button} disabled={!canUp || pending} onClick={() => move("up")} aria-label={`เลื่อน ${name} ขึ้น`}>
+      <button type="button" className={button} disabled={!canUp} onClick={() => move("up")} aria-label={`เลื่อน ${name} ขึ้น`}>
         <Arrow up />
       </button>
-      <button type="button" className={button} disabled={!canDown || pending} onClick={() => move("down")} aria-label={`เลื่อน ${name} ลง`}>
+      <button type="button" className={button} disabled={!canDown} onClick={() => move("down")} aria-label={`เลื่อน ${name} ลง`}>
         <Arrow />
       </button>
     </div>
