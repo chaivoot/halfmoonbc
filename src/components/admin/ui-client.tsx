@@ -2,7 +2,7 @@
 import { startTransition } from "react";
 
 export const inputClass =
-  "w-full min-h-12 rounded-xl border border-border bg-white px-4 text-[17px] text-ink outline-none focus:border-black focus:ring-2 focus:ring-yellow";
+  "w-full min-h-12 rounded-xl border border-border bg-white px-4 text-[17px] text-ink outline-none focus:border-black focus:ring-2 focus:ring-accent";
 export const labelClass = "flex flex-col gap-1.5 text-[15px] font-semibold text-ink";
 export const primaryButton =
   "inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-black px-6 font-semibold text-white hover:bg-ink disabled:opacity-50";
@@ -14,7 +14,7 @@ export function Notice({ tone = "ok", children }: { tone?: "ok" | "error"; child
     <p
       role={tone === "error" ? "alert" : "status"}
       className={`m-0 rounded-xl px-4 py-3 text-[15px] font-medium ${
-        tone === "error" ? "bg-[#FDE2E1] text-[#8A1C14]" : "bg-yellow-soft text-ink"
+        tone === "error" ? "bg-[#FDE2E1] text-[#8A1C14]" : "bg-accent-soft text-ink"
       }`}
     >
       {children}

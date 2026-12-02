@@ -20,6 +20,7 @@ export const navLinks = [
   { href: "/#parents", label: "พ่อแม่พันธุ์" },
   { href: "/#puppies", label: "ลูกสุนัข" },
   { href: "/#family", label: "ครอบครัว Halfmoon" },
+  { href: "/#handover", label: "วันส่งมอบ" },
   { href: "/#faq", label: "คำถามที่พบบ่อย" },
 ];
 

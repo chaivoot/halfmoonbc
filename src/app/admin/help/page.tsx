@@ -23,7 +23,7 @@ function Step({ n, title, children }: { n: number; title: string; children: Reac
   return (
     <section className="flex flex-col gap-3 rounded-2xl border border-border bg-white p-5">
       <h2 className="font-heading m-0 flex items-center gap-3 text-xl font-bold">
-        <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-yellow text-base text-ink">
+        <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-accent text-base text-ink">
           {n}
         </span>
         {title}
@@ -156,8 +156,8 @@ export default async function HelpPage() {
             <li>ลูกค้าที่สนใจจะกดไปดู Instagram ของน้อง และทักถามเจ้าของได้ว่าน้องสุขภาพเป็นยังไง</li>
             <li>
               รูปวันส่งมอบ (ตอนส่งมอบ ขับรถไปส่ง หรือเจ้าของมารับที่ฟาร์ม) อัปในหน้าน้องตัวนั้นตามปกติ แล้วกด{" "}
-              <b>รูปวันส่งมอบ</b> ใต้รูป รูปจะขึ้นในหัวข้อ <b>วันรับน้องกลับบ้าน</b> ในหน้าของน้อง และแถบ{" "}
-              <b>วันส่งมอบน้อง</b> บนหน้าแรก กดอีกครั้งเพื่อเอาออก
+              <b>รูปวันส่งมอบ</b> ใต้รูป รูปจะขึ้นในหัวข้อ <b>วันรับน้องกลับบ้าน</b> ในหน้าของน้อง และหัวข้อ{" "}
+              <b>วันส่งมอบ</b> บนหน้าแรก (ต่อจากครอบครัว Halfmoon) กดอีกครั้งเพื่อเอาออก
             </li>
             <li>
               <b>รูปที่มีหน้าเจ้าของใหม่ ขออนุญาตเจ้าของก่อนลงทุกครั้ง</b>

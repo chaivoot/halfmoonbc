@@ -19,7 +19,7 @@ export function FamilyList({ dogs }: { dogs: Dog[] }) {
   return (
     <div className="flex flex-col gap-8">
       <div className="flex max-w-[720px] flex-col gap-3">
-        <span className="font-heading text-sm font-semibold tracking-[0.12em] text-yellow-text">HALFMOON FAMILY</span>
+        <span className="font-heading text-sm font-semibold tracking-[0.12em] text-accent-text">HALFMOON FAMILY</span>
         <h2 className="font-heading m-0 text-[30px] font-bold leading-[1.2] md:text-[40px]">ครอบครัว Halfmoon</h2>
         <p className="m-0 text-text-2">
           น้องๆ ที่ย้ายไปอยู่บ้านใหม่แล้ว อยากรู้ว่าน้องเป็นยังไง สุขภาพดีไหม ทักไปถามเจ้าของทาง Instagram ได้เลย

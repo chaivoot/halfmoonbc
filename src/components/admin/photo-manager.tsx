@@ -135,7 +135,7 @@ export function PhotoManager({
           {watermark && (
             <p className="m-0 text-sm text-text-3">
               รูปตอนส่งมอบ ขับรถไปส่ง หรือเจ้าของมารับที่ฟาร์ม กด <b className="text-ink">รูปวันส่งมอบ</b> ใต้รูป
-              จะขึ้นในหัวข้อวันรับน้องกลับบ้านและหน้าแรก ถ้ามีหน้าเจ้าของใหม่ในรูป ขออนุญาตเจ้าของก่อนลงทุกครั้ง
+              จะขึ้นในหน้าของน้องและหัวข้อวันส่งมอบบนหน้าแรก ถ้ามีหน้าเจ้าของใหม่ในรูป ขออนุญาตเจ้าของก่อนลงทุกครั้ง
             </p>
           )}
           <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
@@ -187,7 +187,7 @@ function SortablePhoto({
       ref={setNodeRef}
       style={{ transform: CSS.Transform.toString(transform), transition }}
       className={`flex flex-col overflow-hidden rounded-xl border bg-white ${
-        photo.isCover ? "border-black ring-2 ring-yellow" : "border-border"
+        photo.isCover ? "border-black ring-2 ring-accent" : "border-border"
       } ${isDragging ? "z-10 shadow-lg" : ""}`}
     >
       <div
@@ -198,7 +198,7 @@ function SortablePhoto({
       >
         <Image src={photo.url} alt="" fill sizes="(max-width: 640px) 50vw, 240px" className="pointer-events-none object-cover" />
         {photo.isCover && (
-          <span className="absolute top-2 left-2 rounded-full bg-yellow px-2.5 py-0.5 text-xs font-semibold text-ink">
+          <span className="absolute top-2 left-2 rounded-full bg-accent px-2.5 py-0.5 text-xs font-semibold text-ink">
             รูปปก
           </span>
         )}

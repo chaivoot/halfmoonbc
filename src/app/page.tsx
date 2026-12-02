@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Header } from "@/components/header";
 import { FamilyList } from "@/components/family-list";
-import { HandoverStrip } from "@/components/handover-strip";
+import { HandoverGallery } from "@/components/handover-gallery";
 import { PuppyGallery } from "@/components/puppy-gallery";
 import { JsonLd } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";
@@ -56,7 +56,7 @@ export default async function Home() {
       <Header />
       <main>
         {/* HERO */}
-        <section id="top" className={`bg-yellow pt-12 pb-16 md:pt-18 md:pb-20 ${pad}`}>
+        <section id="top" className={`bg-accent pt-12 pb-16 md:pt-18 md:pb-20 ${pad}`}>
           <div className={`${container} grid items-center gap-12 md:grid-cols-2 md:gap-14`}>
             <div className="flex flex-col gap-6">
               <span className={`${eyebrow} text-black`}>ฟาร์มบอร์เดอร์คอลลี่ จ.ระนอง</span>
@@ -153,7 +153,7 @@ export default async function Home() {
               </div>
             </div>
             <div className="flex flex-col gap-5">
-              <span className={`${eyebrow} ${latin} text-yellow`}>HERO PET FARM</span>
+              <span className={`${eyebrow} ${latin} text-accent`}>HERO PET FARM</span>
               <h2 className={h2}>ฟาร์มในตัวเมืองระนอง อากาศเย็นสบาย ไม่มีฝุ่น PM 2.5</h2>
               <p className="m-0 text-[#D9D9D9]">
                 ฟาร์มของเราก่อตั้งเมื่อปี พ.ศ. 2566 และจดทะเบียนภายใต้การดูแลของสมาคมพัฒนาพันธุ์สุนัขแห่งประเทศไทย
@@ -171,7 +171,7 @@ export default async function Home() {
         <section id="parents" className={`py-18 md:py-24 ${pad}`}>
           <div className={`${container} flex flex-col gap-10`}>
             <div className="flex max-w-[640px] flex-col gap-3">
-              <span className={`${eyebrow} text-yellow-text`}>พ่อแม่พันธุ์</span>
+              <span className={`${eyebrow} text-accent-text`}>พ่อแม่พันธุ์</span>
               <h2 className={h2}>รู้จักครอบครัวของเรา</h2>
               <p className="m-0 text-text-2">
                 พ่อแม่พันธุ์ทุกตัวตรวจ DNA ไม่มีโรคทางพันธุกรรม ได้รับวัคซีนสม่ำเสมอ
@@ -216,7 +216,7 @@ export default async function Home() {
                     <p className="m-0 text-[15px] text-text-2">{p.description}</p>
                     <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
                       {p.tags.map((tag) => (
-                        <li key={tag} className="rounded-full bg-yellow-soft px-3 py-1 text-[13px] text-black">
+                        <li key={tag} className="rounded-full bg-accent-soft px-3 py-1 text-[13px] text-black">
                           {tag}
                         </li>
                       ))}
@@ -244,7 +244,7 @@ export default async function Home() {
         <section className={`border-y border-border bg-bg py-18 md:py-24 ${pad}`}>
           <div className={`${container} grid gap-12 md:grid-cols-2 md:gap-14`}>
             <div className="flex flex-col gap-4">
-              <span className={`${eyebrow} text-yellow-text`}>ลูกสุนัขจะได้รับ</span>
+              <span className={`${eyebrow} text-accent-text`}>ลูกสุนัขจะได้รับ</span>
               <h2 className={h2}>พร้อมไปอยู่บ้านใหม่ ตั้งแต่วันแรก</h2>
               <ol className="mt-2 flex list-none flex-col gap-3.5 p-0">
                 {puppyBenefits.map((b, i) => (
@@ -288,13 +288,13 @@ export default async function Home() {
         <section className={`py-18 md:py-24 ${pad}`}>
           <div className={`${container} flex flex-col gap-10`}>
             <div className="flex max-w-[640px] flex-col gap-3">
-              <span className={`${eyebrow} text-yellow-text`}>ขั้นตอนการรับน้อง</span>
+              <span className={`${eyebrow} text-accent-text`}>ขั้นตอนการรับน้อง</span>
               <h2 className={h2}>จากวันจอง ถึงวันพาน้องกลับบ้าน</h2>
             </div>
             <ol className="m-0 grid list-none grid-cols-2 gap-5 p-0 md:grid-cols-4">
               {steps.map((s, i) => (
                 <li key={s.title} className="flex flex-col gap-2 border-t-[3px] border-black pt-[18px]">
-                  <span className="font-heading text-sm font-semibold text-yellow-text">ขั้นที่ {i + 1}</span>
+                  <span className="font-heading text-sm font-semibold text-accent-text">ขั้นที่ {i + 1}</span>
                   <div className="text-lg font-semibold leading-snug">{s.title}</div>
                   <div className="text-[15px] text-text-2">{s.desc}</div>
                 </li>
@@ -303,7 +303,7 @@ export default async function Home() {
             <div className="grid overflow-hidden rounded-[26px] bg-ink text-bg md:grid-cols-2">
               <div className="flex flex-col gap-1.5 p-7 md:p-10">
                 <span className="text-[15px] text-[#BDBDBD]">ราคาเริ่มต้น</span>
-                <div className="font-heading text-[40px] font-bold leading-[1.1] text-yellow md:text-5xl">
+                <div className="font-heading text-[40px] font-bold leading-[1.1] text-accent md:text-5xl">
                   {pricing.startingPrice}
                 </div>
                 <span className="text-[15px] text-[#BDBDBD]">มัดจำเริ่มต้น {pricing.deposit}</span>
@@ -315,7 +315,7 @@ export default async function Home() {
                 <a
                   href={farm.lineUrl}
                   {...external}
-                  className="inline-flex min-h-12 items-center self-start rounded-full bg-yellow px-6 font-semibold text-ink hover:brightness-95"
+                  className="inline-flex min-h-12 items-center self-start rounded-full bg-accent px-6 font-semibold text-ink hover:brightness-95"
                 >
                   เช็คคิวลูกสุนัข
                 </a>
@@ -324,15 +324,6 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* HANDOVER DAY PHOTOS (hidden until there are some) */}
-        {handover.length > 0 && (
-          <section className={`overflow-hidden border-t border-border py-18 md:py-24 ${pad}`}>
-            <div className={container}>
-              <HandoverStrip photos={handover} />
-            </div>
-          </section>
-        )}
-
         {/* HALFMOON FAMILY (homed puppies) */}
         <section id="family" className={`border-t border-border bg-surface py-18 md:py-24 ${pad}`}>
           <div className={container}>
@@ -340,11 +331,18 @@ export default async function Home() {
           </div>
         </section>
 
+        {/* HANDOVER DAY PHOTOS (วันส่งมอบ) */}
+        <section id="handover" className={`border-t border-border py-18 md:py-24 ${pad}`}>
+          <div className={container}>
+            <HandoverGallery photos={handover} />
+          </div>
+        </section>
+
         {/* FAQ */}
         <section id="faq" className={`py-18 md:py-24 ${pad}`}>
           <div className={`${container} grid gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] md:gap-14`}>
             <div className="flex flex-col gap-3">
-              <span className={`${eyebrow} text-yellow-text`}>คำถามที่พบบ่อย</span>
+              <span className={`${eyebrow} text-accent-text`}>คำถามที่พบบ่อย</span>
               <h2 className={h2}>มีคำถาม? เราตอบไว้ให้แล้ว</h2>
               <p className="m-0 text-text-2">ถ้ายังไม่เจอคำตอบ ทัก LINE หรือโทรหาคุณเข็มได้เลย</p>
             </div>
@@ -400,7 +398,7 @@ export default async function Home() {
               <a
                 href={mapsLinkUrl}
                 {...external}
-                className="inline-flex min-h-11 items-center gap-2 self-start font-semibold text-yellow hover:underline underline-offset-4"
+                className="inline-flex min-h-11 items-center gap-2 self-start font-semibold text-accent hover:underline underline-offset-4"
               >
                 <MapPinIcon size={20} />
                 เปิดใน Google Maps
@@ -433,7 +431,7 @@ function ContactLink({
         {...(newTab ? external : {})}
         className="flex min-h-14 items-center gap-3.5 rounded-2xl bg-card-dark px-5 py-4 text-white hover:bg-[#303030]"
       >
-        <span className="shrink-0 text-yellow">{icon}</span>
+        <span className="shrink-0 text-accent">{icon}</span>
         <span className="min-w-0 break-words">{children}</span>
       </a>
     </li>

@@ -120,8 +120,8 @@ export async function getDogSlugs(): Promise<{ slug: string; updatedAt: Date }[]
 
 export type HandoverPhoto = { url: string; slug: string | null; name: string };
 
-// Latest handover photos of published dogs, for the home page strip.
-export async function getHandoverPhotos(limit = 8): Promise<HandoverPhoto[]> {
+// Handover photos of published dogs, newest first, for the วันส่งมอบ section.
+export async function getHandoverPhotos(limit = 500): Promise<HandoverPhoto[]> {
   const rows = await sql<{ storage_path: string; slug: string | null; name: string }[]>`
     select p.storage_path, d.slug, d.name
     from dog_photos p join dogs d on d.id = p.dog_id
