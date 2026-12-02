@@ -7,7 +7,7 @@ import { type Dog, dogPath, statusLabel } from "@/lib/dogs";
 import { farm } from "@/lib/site";
 
 const statusStyle = {
-  available: "bg-yellow text-ink",
+  available: "bg-accent text-ink",
   reserved: "bg-black text-white",
   homed: "bg-white text-black",
 } as const;
@@ -22,7 +22,7 @@ export function PuppyGallery({ dogs }: { dogs: Dog[] }) {
   return (
     <div className="flex flex-col gap-8">
       <div className="flex flex-col gap-3">
-        <span className="font-heading text-sm font-semibold text-yellow-text">ลูกสุนัข</span>
+        <span className="font-heading text-sm font-semibold text-accent-text">ลูกสุนัข</span>
         <h2 className="font-heading m-0 text-[30px] font-bold leading-[1.2] md:text-[40px]">น้องๆ ที่กำลังหาบ้าน</h2>
       </div>
 
@@ -40,7 +40,7 @@ export function PuppyGallery({ dogs }: { dogs: Dog[] }) {
           >
             <span
               className={`absolute top-1 left-1 size-5 rounded-full bg-white transition-transform ${
-                availableOnly ? "translate-x-5 bg-yellow" : ""
+                availableOnly ? "translate-x-5 bg-accent" : ""
               }`}
             />
           </span>

@@ -19,7 +19,7 @@ export async function generateStaticParams() {
 const external = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 const statusStyle = {
-  available: "bg-yellow text-ink",
+  available: "bg-accent text-ink",
   reserved: "bg-black text-white",
   homed: "bg-white text-black ring-1 ring-border",
 } as const;
@@ -122,7 +122,7 @@ export default async function DogPageRoute({ params }: PageProps<"/dogs/[slug]">
 
             <div className="flex flex-col gap-5">
               <div className="flex flex-col gap-2">
-                <span className="font-heading text-sm font-semibold text-yellow-text">
+                <span className="font-heading text-sm font-semibold text-accent-text">
                   {section.label}
                 </span>
                 <h1 className="font-heading m-0 text-[36px] font-bold leading-[1.15] md:text-5xl">
@@ -150,10 +150,10 @@ export default async function DogPageRoute({ params }: PageProps<"/dogs/[slug]">
               {dog.description && <p className="m-0 text-[17px] text-text-2">{dog.description}</p>}
 
               {family && (dog.ownerMessage || dog.instagram) && (
-                <div className="flex flex-col gap-3 rounded-2xl bg-yellow-soft p-5">
+                <div className="flex flex-col gap-3 rounded-2xl bg-accent-soft p-5">
                   {dog.ownerMessage && (
                     <figure className="m-0 flex flex-col gap-1.5">
-                      <figcaption className="text-[14px] font-semibold text-yellow-text">ข้อความจากครอบครัวของ {dog.name}</figcaption>
+                      <figcaption className="text-[14px] font-semibold text-accent-text">ข้อความจากครอบครัวของ {dog.name}</figcaption>
                       <blockquote className="m-0 text-[17px] text-ink">{dog.ownerMessage}</blockquote>
                     </figure>
                   )}
@@ -173,7 +173,7 @@ export default async function DogPageRoute({ params }: PageProps<"/dogs/[slug]">
               {dog.tags.length > 0 && (
                 <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
                   {dog.tags.map((tag) => (
-                    <li key={tag} className="rounded-full bg-yellow-soft px-3 py-1 text-[14px] text-black">
+                    <li key={tag} className="rounded-full bg-accent-soft px-3 py-1 text-[14px] text-black">
                       {tag}
                     </li>
                   ))}
@@ -194,7 +194,7 @@ export default async function DogPageRoute({ params }: PageProps<"/dogs/[slug]">
                   <a
                     href={farm.lineUrl}
                     {...external}
-                    className="inline-flex min-h-12 items-center gap-2 rounded-full bg-yellow px-6 font-semibold text-ink hover:brightness-95"
+                    className="inline-flex min-h-12 items-center gap-2 rounded-full bg-accent px-6 font-semibold text-ink hover:brightness-95"
                   >
                     <ChatIcon size={20} />
                     สอบถามทาง LINE
@@ -218,7 +218,7 @@ export default async function DogPageRoute({ params }: PageProps<"/dogs/[slug]">
           {dog.handoverPhotos.length > 0 && (
             <section aria-labelledby="handover" className="flex flex-col gap-4 border-t border-border pt-8">
               <div className="flex flex-col gap-1.5">
-                <span className="font-heading text-sm font-semibold text-yellow-text">วันส่งมอบ</span>
+                <span className="font-heading text-sm font-semibold text-accent-text">วันส่งมอบ</span>
                 <h2 id="handover" className="font-heading m-0 text-[26px] font-bold md:text-[32px]">
                   วันรับ {dog.name} กลับบ้าน
                 </h2>

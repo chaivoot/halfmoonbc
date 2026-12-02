@@ -34,20 +34,23 @@
 
 ## 3. Design
 
-### สี (เหลือง-ดำเป็นหลัก)
+### สี (Warm ivory: ครีม-ทราย-ดำ เจ้าของเลือกแทนโทนเหลืองเดิม)
+Token อยู่ใน `@theme` ของ `src/app/globals.css` ใช้เป็น class เช่น `bg-accent`, `text-accent-text`
 | Token | Hex | ใช้กับ |
 |---|---|---|
-| yellow | `#F5C400` | พื้น hero, ราคา, ปุ่มบนพื้นดำ, ไอคอนบนพื้นดำ |
-| yellow-soft | `#FFF1B8` | tag/chip บนการ์ด |
-| yellow-text | `#7A5B00` | eyebrow label บนพื้นสว่าง (คอนทราสต์ผ่าน) |
+| accent | `#ECE0D0` | พื้น hero, ราคาและปุ่มบนพื้นดำ, ป้ายสถานะว่าง |
+| accent-soft | `#F3EBDF` | tag/chip, กล่องข้อความจากเจ้าของ |
+| accent-text | `#7A5A3A` | eyebrow label บนพื้นสว่าง (คอนทราสต์ 4.8:1 ขึ้นไป) |
 | black | `#141414` | ปุ่มหลัก, ส่วน About/Contact, ลิงก์ |
 | ink | `#0B0B0B` | หัวข้อ, footer, กล่องราคา |
 | card-dark | `#262626` | การ์ดบนพื้นดำ |
-| bg | `#F6F4EE` | พื้นหลังหลัก (ครีมอ่อน) |
+| bg | `#F7F3EE` | พื้นหลังหลัก (warm ivory) |
 | surface | `#FFFFFF` | การ์ด, section สลับ |
-| border | `#E2DED3` | เส้นขอบ |
-| text-2 | `#404040` | เนื้อความรอง |
-| text-3 | `#5C5C5C` | caption |
+| border | `#E6DDD0` | เส้นขอบ |
+| text-2 | `#463E37` | เนื้อความรอง |
+| text-3 | `#675D54` | caption |
+
+icon, apple-icon, favicon และ opengraph-image ใน `src/app/` ทำใหม่เป็นพื้นทราย `#ECE0D0` แล้ว
 
 ไม่มีโลโก้ ใช้ wordmark ตัวอักษร: "Halfmoon" (ตัวหนา) + "BORDER COLLIE THAILAND" (ตัวเล็ก letter-spacing กว้าง)
 
@@ -63,7 +66,7 @@
 ## 4. หน้าเว็บสาธารณะ (หน้าเดียว scroll + anchor)
 
 ลำดับ section (ข้อความจริงอยู่ใน `design-reference.dc.html`):
-1. Header sticky: wordmark, เมนู (เกี่ยวกับฟาร์ม / พ่อแม่พันธุ์ / ลูกสุนัข / ครอบครัว Halfmoon / คำถามที่พบบ่อย), ปุ่ม ทัก LINE
+1. Header sticky: wordmark, เมนู (เกี่ยวกับฟาร์ม / พ่อแม่พันธุ์ / ลูกสุนัข / ครอบครัว Halfmoon / วันส่งมอบ / คำถามที่พบบ่อย), ปุ่ม ทัก LINE
 2. Hero (พื้นเหลือง): หัวข้อ, จุดขาย (เพดดิกรี FCI, วัคซีน 2 เข็ม, ฝึกพื้นฐาน), ปุ่ม LINE + ดูพ่อแม่พันธุ์, badge จดทะเบียนฟาร์มกับสมาคมฯ
 3. Trust strip 4 ช่อง: FCI / DNA / 2 เข็ม / LINE กลุ่ม
 4. About (พื้นดำ): Hero Pet Farm ก่อตั้ง พ.ศ. 2566, จดทะเบียนกับสมาคมพัฒนาพันธุ์สุนัขแห่งประเทศไทย (ขึ้นตรงกับ FCI), ฟาร์มในตัวเมืองระนอง อากาศเย็นสบาย ไม่มีฝุ่น PM 2.5
@@ -71,6 +74,7 @@
 6. ลูกสุนัข (`#puppies`): แกลเลอรีน้องที่ยังอยู่ฟาร์ม (ว่าง / จองแล้ว) พร้อมปุ่มดูเฉพาะน้องที่ว่าง แล้วต่อด้วยสิ่งที่ลูกสุนัขจะได้รับ + รายการฝึก 9 ข้อ
 7. ขั้นตอนรับน้อง 4 ขั้น + กล่องราคา
 8. ครอบครัว Halfmoon (`#family`): น้องที่ย้ายบ้านแล้ว (status = homed) แสดงรูปจากเจ้าของใหม่ จังหวัด ข้อความจากเจ้าของ และ IG ของน้องให้ลูกค้าทักไปถามได้ กดมีบ้านแล้วในหลังบ้าน น้องย้ายมาหัวข้อนี้อัตโนมัติ
+8.1 วันส่งมอบ (`#handover`): ตารางรูปวันส่งมอบ (dog_photos.is_handover) ทุกรูป แสดง 8 รูปแรกแล้วมีปุ่มดูทั้งหมด แตะรูปไปหน้าน้อง
 9. FAQ แบบ accordion
 10. ติดต่อ: โทร, LINE, Facebook, Instagram, Google Maps
 11. Footer
@@ -127,7 +131,7 @@ Early Neurological Stimulation (ENS), การอยู่ในพื้นท
 - is_published (bool), sort_order (int), created_at, updated_at
 
 `dog_photos`
-- id, dog_id (fk), storage_path, is_cover (bool), sort_order, is_handover (bool, รูปวันส่งมอบ: แสดงในหัวข้อวันรับน้องกลับบ้านของหน้าน้อง และแถบ วันส่งมอบน้อง ในหน้าแรก ต่อจากกล่องราคา ซ่อนเองถ้ายังไม่มีรูป)
+- id, dog_id (fk), storage_path, is_cover (bool), sort_order, is_handover (bool, รูปวันส่งมอบ: แสดงในหัวข้อวันรับน้องกลับบ้านของหน้าน้อง และหัวข้อ วันส่งมอบ ในหน้าแรก ต่อจากครอบครัว Halfmoon)
 
 Security: ไม่มี RLS เพราะ DB เข้าถึงได้จาก server เท่านั้น หน้า public query เฉพาะ `is_published = true` ทุกหน้า admin และทุก server action ต้องเรียก `requireAdmin()` เอง (server action เป็น endpoint สาธารณะ เช็คที่ layout อย่างเดียวไม่พอ)
 อัปโหลดรูป: browser ย่อรูปแล้วอัปตรงไป Vercel Blob (store แบบ public) ผ่าน token จาก `/api/admin/upload` แล้วค่อยบันทึก URL ลง DB ด้วย `addPhotosAction`

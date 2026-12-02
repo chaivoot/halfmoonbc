@@ -27,7 +27,7 @@ export default async function AdminHome({ searchParams }: PageProps<"/admin">) {
 
         <Link
           href="/admin/help"
-          className="flex min-h-12 items-center justify-between gap-3 rounded-2xl bg-yellow-soft px-4 py-3 text-[15px] font-semibold text-ink"
+          className="flex min-h-12 items-center justify-between gap-3 rounded-2xl bg-accent-soft px-4 py-3 text-[15px] font-semibold text-ink"
         >
           วิธีเพิ่มน้อง อัปโหลดรูป และเปลี่ยนสถานะ
           <span className="shrink-0 underline underline-offset-4">ดูวิธีใช้</span>

@@ -32,7 +32,7 @@ export function SiteFooter() {
       <a
         href={farm.lineUrl}
         {...external}
-        className="fixed right-4 bottom-4 z-20 inline-flex min-h-13 items-center gap-2 rounded-full bg-black px-5 font-semibold text-white ring-2 ring-yellow shadow-[0_8px_24px_rgba(20,20,20,0.25)] md:hidden"
+        className="fixed right-4 bottom-4 z-20 inline-flex min-h-13 items-center gap-2 rounded-full bg-black px-5 font-semibold text-white ring-2 ring-accent shadow-[0_8px_24px_rgba(20,20,20,0.25)] md:hidden"
         style={{ marginBottom: "env(safe-area-inset-bottom)" }}
       >
         <ChatIcon size={22} />
