@@ -12,7 +12,6 @@ import {
 } from "@dnd-kit/core";
 import { arrayMove, rectSortingStrategy, SortableContext, sortableKeyboardCoordinates, useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import { upload } from "@vercel/blob/client";
 import Image from "next/image";
 import { useRef, useState, useTransition } from "react";
 import {
@@ -24,7 +23,7 @@ import {
 } from "@/app/admin/actions";
 import { Notice, primaryButton } from "@/components/admin/ui-client";
 import type { AdminPhoto } from "@/lib/admin-dogs";
-import { photoExt, preparePhoto } from "@/lib/prepare-photo";
+import { uploadPhotos } from "@/lib/upload-photos";
 
 export function PhotoManager({
   dogId,
@@ -52,28 +51,13 @@ export function PhotoManager({
   async function handleFiles(files: FileList | null) {
     if (!files?.length) return;
     setError(null);
-    const list = Array.from(files).filter((f) => f.type.startsWith("image/") || f.name.match(/\.(heic|heif)$/i));
-    setProgress({ done: 0, total: list.length });
-    const urls: string[] = [];
-    let failed = 0;
-    let reason = "";
-    for (const file of list) {
-      try {
-        const blob = await preparePhoto(file, watermark);
-        const result = await upload(`dogs/${dogId}/photo.${photoExt(blob)}`, blob, {
-          access: "public",
-          handleUploadUrl: "/api/admin/upload",
-          clientPayload: dogId,
-          contentType: blob.type,
-        });
-        urls.push(result.url);
-      } catch (e) {
-        console.error(e);
-        failed++;
-        reason ||= e instanceof Error ? e.message : String(e);
-      }
-      setProgress((p) => p && { ...p, done: p.done + 1 });
-    }
+    const { urls, reason, failed: uploadFailed } = await uploadPhotos(files, {
+      folder: `dogs/${dogId}`,
+      payload: dogId,
+      watermark,
+      onProgress: (done, total) => setProgress({ done, total }),
+    });
+    let failed = uploadFailed;
     if (urls.length) {
       try {
         setPhotos(await addPhotosAction(dogId, urls));

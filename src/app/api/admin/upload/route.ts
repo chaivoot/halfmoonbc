@@ -14,7 +14,12 @@ export async function POST(request: Request) {
       onBeforeGenerateToken: async (pathname, clientPayload) => {
         const admin = await getAdmin();
         if (!admin || admin.mustChangePassword) throw new Error("Not signed in");
-        if (!isUuid(clientPayload) || !pathname.startsWith(`dogs/${clientPayload}/`)) {
+        // Dog photos go under dogs/<dog id>/, handover-day photos under handover/.
+        const ok =
+          clientPayload === "handover"
+            ? pathname.startsWith("handover/")
+            : isUuid(clientPayload) && pathname.startsWith(`dogs/${clientPayload}/`);
+        if (!ok) {
           throw new Error("Invalid upload path");
         }
         return {

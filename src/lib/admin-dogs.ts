@@ -113,3 +113,13 @@ export async function getPhotos(dogId: string): Promise<AdminPhoto[]> {
   `;
   return rows.map((r) => ({ id: r.id, url: r.storage_path, isCover: r.is_cover, isHandover: r.is_handover }));
 }
+
+export type HandoverUpload = { id: string; url: string };
+
+// Photos uploaded straight into วันส่งมอบ, newest first (as on the website).
+export async function listHandoverUploads(): Promise<HandoverUpload[]> {
+  const rows = await sql<{ id: string; storage_path: string }[]>`
+    select id, storage_path from handover_photos order by created_at desc
+  `;
+  return rows.map((r) => ({ id: r.id, url: r.storage_path }));
+}
