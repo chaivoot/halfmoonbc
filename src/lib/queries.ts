@@ -120,13 +120,19 @@ export async function getDogSlugs(): Promise<{ slug: string; updatedAt: Date }[]
 
 export type HandoverPhoto = { url: string; slug: string | null; name: string };
 
-// Handover photos of published dogs, newest first, for the วันส่งมอบ section.
+// Everything for the วันส่งมอบ section, newest first: photos uploaded straight
+// into it (no dog) and dog photos ticked as handover photos.
 export async function getHandoverPhotos(limit = 500): Promise<HandoverPhoto[]> {
   const rows = await sql<{ storage_path: string; slug: string | null; name: string }[]>`
-    select p.storage_path, d.slug, d.name
-    from dog_photos p join dogs d on d.id = p.dog_id
-    where p.is_handover and d.is_published
-    order by p.created_at desc
+    select storage_path, slug, name from (
+      select h.storage_path, null::text as slug, '' as name, h.created_at
+      from handover_photos h
+      union all
+      select p.storage_path, d.slug, d.name, p.created_at
+      from dog_photos p join dogs d on d.id = p.dog_id
+      where p.is_handover and d.is_published
+    ) x
+    order by created_at desc
     limit ${limit}
   `;
   return rows.map((r) => ({ url: r.storage_path, slug: r.slug, name: r.name }));

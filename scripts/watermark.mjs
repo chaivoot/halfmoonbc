@@ -49,11 +49,17 @@ let done = 0;
 let failed = 0;
 try {
   await sql`select pg_advisory_lock(727002)`;
-  const photos = await sql`
-    select p.id, p.dog_id, p.storage_path from dog_photos p join dogs d on d.id = p.dog_id
+  const dogPhotos = await sql`
+    select p.id, p.dog_id, p.storage_path, 'dog_photos' as tbl from dog_photos p join dogs d on d.id = p.dog_id
     where not p.watermarked and d.category <> 'parent'
     order by p.created_at
   `;
+  // Handover-day photos uploaded without a dog (/admin/handover).
+  const handoverPhotos = await sql`
+    select id, null as dog_id, storage_path, 'handover_photos' as tbl from handover_photos
+    where not watermarked order by created_at
+  `;
+  const photos = [...dogPhotos, ...handoverPhotos];
   for (const photo of photos) {
     try {
       const input = sharp(await load(photo.storage_path)).rotate();
@@ -63,13 +69,14 @@ try {
         .composite([{ input: overlay(width, height) }])
         [webp ? "webp" : "jpeg"]({ quality: 85 })
         .toBuffer();
-      const blob = await put(`dogs/${photo.dog_id}/photo.${webp ? "webp" : "jpg"}`, out, {
+      const folder = photo.dog_id ? `dogs/${photo.dog_id}` : "handover";
+      const blob = await put(`${folder}/photo.${webp ? "webp" : "jpg"}`, out, {
         access: "public",
         addRandomSuffix: true,
         contentType: webp ? "image/webp" : "image/jpeg",
       });
       const [row] = await sql`
-        update dog_photos set storage_path = ${blob.url}, watermarked = true
+        update ${sql(photo.tbl)} set storage_path = ${blob.url}, watermarked = true
         where id = ${photo.id} and not watermarked and storage_path = ${photo.storage_path}
         returning id
       `;

@@ -6,7 +6,7 @@ import { redirect } from "next/navigation";
 import { changePassword, login, logout, requireAdmin } from "@/lib/auth";
 import { sql } from "@/lib/db";
 import type { AdminPhoto } from "@/lib/admin-dogs";
-import { getPhotos } from "@/lib/admin-dogs";
+import { getPhotos, type HandoverUpload, listHandoverUploads } from "@/lib/admin-dogs";
 import type { DogStatus } from "@/lib/dogs";
 import { isBlobUrl, isCategory, isStatus, isUuid, toInstagramHandle } from "@/lib/validate";
 
@@ -309,3 +309,29 @@ export async function reorderPhotosAction(dogId: string, photoIds: string[]): Pr
   return getPhotos(dogId);
 }
 
+
+// ---- วันส่งมอบ photos not tied to a dog ----
+
+export async function addHandoverUploadsAction(urls: string[]): Promise<HandoverUpload[]> {
+  await requireAdmin();
+  const clean = urls.filter(isBlobUrl).slice(0, 30);
+  if (clean.length) {
+    // The browser watermarks these before upload (src/lib/prepare-photo.ts).
+    await sql`insert into handover_photos ${sql(clean.map((url) => ({ storage_path: url, watermarked: true })))}`;
+    refreshSite();
+  }
+  return listHandoverUploads();
+}
+
+export async function deleteHandoverUploadAction(id: string): Promise<HandoverUpload[]> {
+  await requireAdmin();
+  if (!isUuid(id)) throw new Error("invalid id");
+  const [removed] = await sql<{ storage_path: string }[]>`
+    delete from handover_photos where id = ${id} returning storage_path
+  `;
+  if (removed) {
+    await deleteBlobs([removed.storage_path]);
+    refreshSite();
+  }
+  return listHandoverUploads();
+}
