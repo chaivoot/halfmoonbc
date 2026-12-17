@@ -98,7 +98,8 @@ export const siteUrl =
     : "https://halfmoonbordercollie.com");
 
 export const seo = {
-  title: "Halfmoon Border Collie Thailand - ฟาร์มบอร์เดอร์คอลลี่ จ.ระนอง",
+  // Keyword first, brand after: Google shows the start of the title most prominently.
+  title: "ฟาร์มบอร์เดอร์คอลลี่ จ.ระนอง - Halfmoon Border Collie Thailand",
   description:
     "ฟาร์มบอร์เดอร์คอลลี่ จ.ระนอง จดทะเบียนกับสมาคมพัฒนาพันธุ์สุนัขแห่งประเทศไทย (FCI) ลูกสุนัขบอร์เดอร์คอลลี่มีใบเพดดิกรี วัคซีน 2 เข็ม ฝึกพื้นฐานก่อนส่งมอบ ราคาเริ่มต้น 35,000 บาท ส่งฟรีกรุงเทพฯ และปริมณฑล",
   keywords: [
