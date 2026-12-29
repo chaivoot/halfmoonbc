@@ -7,7 +7,8 @@ const container = "mx-auto max-w-[1200px]";
 const external = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 // Footer plus the floating mobile LINE button, shared by every public page.
-// The หมาสนุก credit is a link on the home page only (owner's request); other pages show plain text.
+// The credit links (Website -> fundamental.co.th, หมาสนุก -> dogsanook.com) appear on the home page only
+// (owner's request); other pages show the same words as plain text.
 export function SiteFooter({ creditLink = false }: { creditLink?: boolean }) {
   return (
     <>
@@ -19,14 +20,19 @@ export function SiteFooter({ creditLink = false }: { creditLink?: boolean }) {
           <div className="flex flex-col gap-1 md:items-end">
             <span>© 2026 Halfmoon Border Collie Thailand · โปรเจคของ Hero Pet Farm · ระนอง ประเทศไทย</span>
             <span>
-              Website by{" "}
               {creditLink ? (
-                // Followed backlink; keep the referrer so dogsanook.com sees the traffic source.
-                <a href="https://dogsanook.com" target="_blank" rel="noopener" className="text-inherit no-underline">
-                  หมาสนุก
-                </a>
+                // Followed backlinks styled as plain text; keep the referrer so both sites see the traffic source.
+                <>
+                  <a href="https://fundamental.co.th" target="_blank" rel="noopener" className="text-inherit no-underline">
+                    Website
+                  </a>{" "}
+                  by{" "}
+                  <a href="https://dogsanook.com" target="_blank" rel="noopener" className="text-inherit no-underline">
+                    หมาสนุก
+                  </a>
+                </>
               ) : (
-                "หมาสนุก"
+                "Website by หมาสนุก"
               )}
             </span>
           </div>
